@@ -71,3 +71,54 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer utilities {
+  /* Custom scrollbar styles */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+
+  /* Table row styles */
+  .table-row-hover:hover {
+    @apply bg-gray-50;
+  }
+
+  /* Truncate text with ellipsis */
+  .truncate-url {
+    @apply truncate max-w-[180px];
+  }
+}
+
+@layer components {
+  /* Data table specific styles */
+  .data-table-cell {
+    @apply px-3 py-2 text-sm;
+  }
+
+  .data-table-header {
+    @apply px-3 py-2 text-sm font-medium text-gray-700 bg-gray-50;
+  }
+
+  /* Badge variants */
+  .badge-notification {
+    @apply absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center rounded-full text-xs font-medium;
+  }
+
+  /* Gradient button */
+  .gradient-button {
+    @apply bg-gradient-to-br from-purple-accent to-pink-badge hover:from-purple-accent/90 hover:to-pink-badge/90;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -55,9 +56,8 @@ export function DataTable({ data }: DataTableProps) {
         <TableBody>
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
-              <>
+              <Fragment key={row.id}>
                 <TableRow
-                  key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                   className={`hover:bg-gray-50 ${
                     index % 2 === 0 ? "bg-white" : "bg-gray-50"
@@ -100,7 +100,7 @@ export function DataTable({ data }: DataTableProps) {
                     </TableCell>
                   </TableRow>
                 )}
-              </>
+              </Fragment>
             ))
           ) : (
             <TableRow>
