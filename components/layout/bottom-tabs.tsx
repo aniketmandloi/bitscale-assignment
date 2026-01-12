@@ -1,21 +1,23 @@
 "use client";
 
+import { useState } from "react";
 import { Plus, MoreHorizontal, ChevronLeft, ChevronRight, X, Play, Repeat, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
-const tabs = [
-  { id: 1, name: "Grid", icon: Plus, active: true },
-  { id: 2, name: "Bitscale grid only", hasMenu: true, active: false },
-  { id: 3, name: "User Engagement...", active: false },
-  { id: 4, name: "Customer Insights...", active: false },
-  { id: 5, name: "Audience Interact...", active: false },
-  { id: 6, name: "Lead Generation...", active: false },
+const initialTabs = [
+  { id: 1, name: "Grid", icon: Plus },
+  { id: 2, name: "Bitscale grid only", hasMenu: true },
+  { id: 3, name: "User Engagement..." },
+  { id: 4, name: "Customer Insights..." },
+  { id: 5, name: "Audience Interact..." },
+  { id: 6, name: "Lead Generation..." },
 ];
 
 export function BottomTabs() {
   const shouldReduceMotion = useReducedMotion();
+  const [activeTabId, setActiveTabId] = useState(1);
 
   return (
     <div className="h-10 border-t bg-white px-4 flex items-center justify-between">
@@ -25,11 +27,12 @@ export function BottomTabs() {
           <ChevronLeft className="h-3.5 w-3.5" />
         </Button>
 
-        {tabs.map((tab) => (
+        {initialTabs.map((tab) => (
           <motion.div
             key={tab.id}
+            onClick={() => setActiveTabId(tab.id)}
             className={`relative flex items-center gap-1.5 px-3 py-1.5 text-sm cursor-pointer hover:bg-gray-50 rounded ${
-              tab.active ? "text-blue-primary" : "text-gray-600"
+              activeTabId === tab.id ? "text-blue-primary" : "text-gray-600"
             }`}
             whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
             transition={{ duration: 0.15 }}
@@ -37,7 +40,7 @@ export function BottomTabs() {
             {tab.icon && <tab.icon className="h-3.5 w-3.5" />}
             <span className="max-w-[150px] truncate">{tab.name}</span>
             {tab.hasMenu && <MoreHorizontal className="h-3.5 w-3.5" />}
-            {tab.active && (
+            {activeTabId === tab.id && (
               <motion.div
                 layoutId="activeTabIndicator"
                 className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-primary"
