@@ -1,9 +1,11 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { ChevronRight, User, ExternalLink, Check } from "lucide-react";
+import { ChevronRight, User, ExternalLink } from "lucide-react";
 import { Person } from "@/types";
 import { Badge } from "@/components/ui/badge";
+import { CompanyLogo } from "@/components/shared/company-logo";
+import { StatusBadge } from "@/components/shared/status-badge";
 
 export const columns: ColumnDef<Person>[] = [
   {
@@ -59,10 +61,7 @@ export const columns: ColumnDef<Person>[] = [
     header: "Company Name",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-          {/* Company logo placeholder - will be replaced with actual logos */}
-          <div className="w-5 h-5 bg-gradient-to-br from-blue-400 to-purple-500 rounded" />
-        </div>
+        <CompanyLogo company={row.getValue("companyName")} size={20} />
         <span className="text-gray-700">{row.getValue("companyName")}</span>
       </div>
     ),
@@ -109,25 +108,7 @@ export const columns: ColumnDef<Person>[] = [
     header: "Email Waterfall",
     cell: ({ row }) => {
       const status = row.getValue("emailStatus") as "found" | "not_met";
-
-      if (status === "found") {
-        return (
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5">
-              <Check className="h-3.5 w-3.5 text-green-success" />
-              <span className="text-sm text-gray-700">Email Found</span>
-            </div>
-            <ChevronRight className="h-3.5 w-3.5 text-gray-400 ml-auto" />
-          </div>
-        );
-      }
-
-      return (
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-orange-warning">Run condition not met</span>
-          <ChevronRight className="h-3.5 w-3.5 text-gray-400 ml-auto" />
-        </div>
-      );
+      return <StatusBadge status={status} />;
     },
     size: 180,
   },
