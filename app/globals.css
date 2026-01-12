@@ -122,3 +122,12 @@
     @apply bg-gradient-to-br from-purple-accent to-pink-badge hover:from-purple-accent/90 hover:to-pink-badge/90;
   }
 }
+
+/* Additional polish and transitions */
+button {
+  @apply transition-all duration-150;
+}
+
+a {
+  @apply transition-colors duration-150;
+}

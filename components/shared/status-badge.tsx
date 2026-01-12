@@ -10,11 +10,11 @@ export function StatusBadge({ status, showChevron = true }: StatusBadgeProps) {
     return (
       <div className="flex items-center gap-2 w-full">
         <div className="flex items-center gap-1.5">
-          <Check className="h-3.5 w-3.5 text-green-success flex-shrink-0" />
-          <span className="text-sm text-gray-700">Email Found</span>
+          <Check className="h-3.5 w-3.5 text-green-600 flex-shrink-0" />
+          <span className="text-[13px] text-gray-700 font-normal">Email Found</span>
         </div>
         {showChevron && (
-          <ChevronRight className="h-3.5 w-3.5 text-gray-400 ml-auto" />
+          <ChevronRight className="h-3 w-3 text-gray-300 ml-auto" />
         )}
       </div>
     );
@@ -22,12 +22,9 @@ export function StatusBadge({ status, showChevron = true }: StatusBadgeProps) {
 
   return (
     <div className="flex items-center gap-2 w-full">
-      <div className="flex items-center gap-1.5">
-        <AlertCircle className="h-3.5 w-3.5 text-orange-warning flex-shrink-0" />
-        <span className="text-sm text-orange-warning">Run condition not met</span>
-      </div>
+      <span className="text-[13px] text-amber-500 font-normal italic">Run condition not met</span>
       {showChevron && (
-        <ChevronRight className="h-3.5 w-3.5 text-gray-400 ml-auto" />
+        <ChevronRight className="h-3 w-3 text-gray-300 ml-auto" />
       )}
     </div>
   );

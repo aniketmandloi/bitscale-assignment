@@ -5,22 +5,24 @@ import { ChevronLeft, ChevronRight, Database, User, Building } from "lucide-reac
 import { Button } from "@/components/ui/button";
 
 const sidebarItems = [
-  { id: 1, name: "Vaishali", type: "user" },
-  { id: 2, name: "Vaishali", type: "user" },
-  { id: 3, name: "Vaishali", type: "user" },
-  { id: 4, name: "Vaishali", type: "user" },
-  { id: 5, name: "Vaishali", type: "user" },
-  { id: 6, name: "Vaishali", type: "user" },
-  { id: 7, name: "Vaishali", type: "user" },
-  { id: 8, name: "Vaishali", type: "user" },
-  { id: 9, name: "Vaishali", type: "user" },
-  { id: 10, name: "Vaishali", type: "user" },
-  { id: 11, name: "Vaishali", type: "user" },
-  { id: 12, name: "Vaishali", type: "user" },
-  { id: 13, name: "Vaishali", type: "user" },
+  { id: 1, name: "Mike Braham", type: "user" },
+  { id: 2, name: "Alex Johnson", type: "user" },
+  { id: 3, name: "Sarah Thompson", type: "user" },
+  { id: 4, name: "David Lee", type: "user" },
+  { id: 5, name: "Emily Carter", type: "user" },
+  { id: 6, name: "James Smith", type: "user" },
+  { id: 7, name: "Laura White", type: "user" },
+  { id: 8, name: "Chris Brown", type: "user" },
+  { id: 9, name: "Jessica Green", type: "user" },
+  { id: 10, name: "Daniel Harris", type: "user" },
+  { id: 11, name: "Megan Clark", type: "user" },
+  { id: 12, name: "Brian Lewis", type: "user" },
+  { id: 13, name: "Samantha Hall", type: "user" },
   { id: 14, name: "Google", type: "company" },
   { id: 15, name: "Amazon", type: "company" },
   { id: 16, name: "LinkedIn", type: "company" },
+  { id: 17, name: "LinkedIn", type: "company" },
+  { id: 18, name: "LinkedIn", type: "company" },
 ];
 
 export function Sidebar() {

@@ -14,10 +14,10 @@ export const columns: ColumnDef<Person>[] = [
     cell: ({ row }) => (
       <button
         onClick={() => row.toggleExpanded()}
-        className="h-full w-full flex items-center justify-center hover:bg-gray-100"
+        className="h-full w-full flex items-center justify-center hover:bg-gray-100 rounded"
       >
         <ChevronRight
-          className={`h-4 w-4 text-gray-500 transition-transform ${
+          className={`h-3.5 w-3.5 text-gray-400 transition-transform ${
             row.getIsExpanded() ? "rotate-90" : ""
           }`}
         />
@@ -28,20 +28,20 @@ export const columns: ColumnDef<Person>[] = [
   {
     accessorKey: "name",
     header: () => (
-      <div className="flex items-center gap-2">
-        <span>Vaishali</span>
-        <Badge className="bg-pink-badge text-white hover:bg-pink-badge text-xs">
+      <div className="flex items-center gap-1.5">
+        <span className="text-xs font-medium text-gray-700">Vaishali</span>
+        <Badge className="bg-pink-badge text-white hover:bg-pink-badge text-[10px] h-4 px-1.5">
           1
         </Badge>
       </div>
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <User className="h-4 w-4 text-blue-primary flex-shrink-0" />
-        <span className="text-blue-primary hover:underline cursor-pointer">
+        <User className="h-3.5 w-3.5 text-blue-600 flex-shrink-0" />
+        <span className="text-blue-600 hover:underline cursor-pointer text-[13px] font-normal">
           {row.getValue("name")}
         </span>
-        <ChevronRight className="h-3.5 w-3.5 text-gray-400 ml-auto" />
+        <ChevronRight className="h-3 w-3 text-gray-300 ml-auto" />
       </div>
     ),
     size: 180,
@@ -50,7 +50,7 @@ export const columns: ColumnDef<Person>[] = [
     accessorKey: "updatedAt",
     header: "Updated At",
     cell: ({ row }) => (
-      <span className="text-gray-600 text-sm">
+      <span className="text-gray-500 text-[11px] font-normal">
         {row.getValue("updatedAt")}
       </span>
     ),
@@ -61,8 +61,8 @@ export const columns: ColumnDef<Person>[] = [
     header: "Company Name",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <CompanyLogo company={row.getValue("companyName")} size={20} />
-        <span className="text-gray-700">{row.getValue("companyName")}</span>
+        <CompanyLogo company={row.getValue("companyName")} size={16} />
+        <span className="text-gray-700 text-[13px] font-normal">{row.getValue("companyName")}</span>
       </div>
     ),
     size: 150,
@@ -71,13 +71,13 @@ export const columns: ColumnDef<Person>[] = [
     accessorKey: "companyWebsite",
     header: "Company Website",
     cell: ({ row }) => (
-      <div className="flex items-center gap-2">
-        <ExternalLink className="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
+      <div className="flex items-center gap-1.5">
+        <ExternalLink className="h-3 w-3 text-gray-300 flex-shrink-0" />
         <a
           href={row.getValue("companyWebsite")}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gray-600 text-sm hover:underline truncate"
+          className="text-gray-400 text-[11px] hover:underline truncate font-normal"
         >
           {row.getValue("companyWebsite")}
         </a>
@@ -89,13 +89,13 @@ export const columns: ColumnDef<Person>[] = [
     accessorKey: "linkedinUrl",
     header: "LinkedIn Job URL",
     cell: ({ row }) => (
-      <div className="flex items-center gap-2">
-        <ExternalLink className="h-3.5 w-3.5 text-gray-400 flex-shrink-0" />
+      <div className="flex items-center gap-1.5">
+        <ExternalLink className="h-3 w-3 text-gray-300 flex-shrink-0" />
         <a
           href={row.getValue("linkedinUrl")}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-gray-600 text-sm hover:underline truncate"
+          className="text-gray-400 text-[11px] hover:underline truncate font-normal"
         >
           {row.getValue("linkedinUrl")}
         </a>

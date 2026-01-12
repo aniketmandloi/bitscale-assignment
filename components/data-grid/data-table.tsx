@@ -35,9 +35,9 @@ export function DataTable({ data }: DataTableProps) {
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id} className="hover:bg-transparent">
+            <TableRow key={headerGroup.id} className="hover:bg-transparent border-b border-gray-200">
               {/* Row number header */}
-              <TableHead className="w-[50px] text-right text-gray-500">
+              <TableHead className="w-[40px] text-right text-gray-400 text-[11px] font-normal">
                 #
               </TableHead>
               {headerGroup.headers.map((header) => (
@@ -59,19 +59,16 @@ export function DataTable({ data }: DataTableProps) {
               <Fragment key={row.id}>
                 <TableRow
                   data-state={row.getIsSelected() && "selected"}
-                  className={`hover:bg-gray-50 ${
-                    index % 2 === 0 ? "bg-white" : "bg-gray-50"
-                  }`}
+                  className="bg-white hover:bg-gray-50/60"
                 >
                   {/* Row number cell */}
-                  <TableCell className="text-right text-gray-500 text-sm">
+                  <TableCell className="text-right text-gray-400 text-[11px] font-normal">
                     {index + 1}
                   </TableCell>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
                       style={{ width: cell.column.getSize() }}
-                      className="py-2"
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
