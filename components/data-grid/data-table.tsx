@@ -17,6 +17,9 @@ import {
 } from "@/components/ui/table";
 import { Person } from "@/types";
 import { columns } from "./columns";
+import { motion, AnimatePresence } from "framer-motion";
+import { tableRowVariants, expandableRowVariants } from "@/lib/animation-variants";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 interface DataTableProps {
   data: Person[];
@@ -29,6 +32,8 @@ export function DataTable({ data }: DataTableProps) {
     getCoreRowModel: getCoreRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
   });
+
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="border rounded-md bg-white overflow-auto">
@@ -57,9 +62,18 @@ export function DataTable({ data }: DataTableProps) {
           {table.getRowModel().rows?.length ? (
             table.getRowModel().rows.map((row, index) => (
               <Fragment key={row.id}>
-                <TableRow
+                <motion.tr
+                  custom={shouldReduceMotion ? 0 : index}
+                  initial="hidden"
+                  animate="visible"
+                  variants={shouldReduceMotion ? {} : tableRowVariants}
+                  whileHover={shouldReduceMotion ? {} : {
+                    scale: 1.01,
+                    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)",
+                    transition: { duration: 0.15 }
+                  }}
                   data-state={row.getIsSelected() && "selected"}
-                  className="bg-white hover:bg-gray-50/60"
+                  className="border-b transition-colors hover:bg-gray-50/60 data-[state=selected]:bg-muted"
                 >
                   {/* Row number cell */}
                   <TableCell className="text-right text-gray-400 text-[11px] font-normal">
@@ -76,27 +90,40 @@ export function DataTable({ data }: DataTableProps) {
                       )}
                     </TableCell>
                   ))}
-                </TableRow>
-                {row.getIsExpanded() && (
-                  <TableRow>
-                    <TableCell colSpan={columns.length + 1} className="bg-gray-100 p-4">
-                      <div className="text-sm text-gray-700">
-                        <p className="font-medium mb-2">Expanded Details for {row.original.name}</p>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <span className="font-medium">Company:</span> {row.original.companyName}
+                </motion.tr>
+                <AnimatePresence>
+                  {row.getIsExpanded() && (
+                    <motion.tr
+                      initial="collapsed"
+                      animate="expanded"
+                      exit="collapsed"
+                      variants={shouldReduceMotion ? {} : expandableRowVariants}
+                      className="border-b"
+                    >
+                      <TableCell colSpan={columns.length + 1} className="bg-gray-100 p-4">
+                        <motion.div
+                          className="text-sm text-gray-700"
+                          initial={shouldReduceMotion ? {} : { opacity: 0 }}
+                          animate={shouldReduceMotion ? {} : { opacity: 1 }}
+                          transition={{ delay: 0.1 }}
+                        >
+                          <p className="font-medium mb-2">Expanded Details for {row.original.name}</p>
+                          <div className="grid grid-cols-2 gap-2">
+                            <div>
+                              <span className="font-medium">Company:</span> {row.original.companyName}
+                            </div>
+                            <div>
+                              <span className="font-medium">Email Status:</span> {row.original.emailStatus}
+                            </div>
+                            <div>
+                              <span className="font-medium">Updated:</span> {row.original.updatedAt}
+                            </div>
                           </div>
-                          <div>
-                            <span className="font-medium">Email Status:</span> {row.original.emailStatus}
-                          </div>
-                          <div>
-                            <span className="font-medium">Updated:</span> {row.original.updatedAt}
-                          </div>
-                        </div>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                )}
+                        </motion.div>
+                      </TableCell>
+                    </motion.tr>
+                  )}
+                </AnimatePresence>
               </Fragment>
             ))
           ) : (

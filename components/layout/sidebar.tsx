@@ -3,6 +3,10 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Database, User, Building } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
+import { sidebarVariants, sidebarContentVariants } from "@/lib/animation-variants";
+import { springConfig } from "@/lib/animation-config";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const sidebarItems = [
   { id: 1, name: "Mike Braham", type: "user" },
@@ -27,58 +31,86 @@ const sidebarItems = [
 
 export function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
-
-  if (isCollapsed) {
-    return (
-      <div className="w-12 bg-gray-50 border-r flex flex-col items-center py-2">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-          onClick={() => setIsCollapsed(false)}
-        >
-          <ChevronRight className="h-4 w-4" />
-        </Button>
-      </div>
-    );
-  }
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="w-52 bg-gray-50 border-r flex flex-col">
+    <motion.div
+      className="bg-gray-50 border-r flex flex-col overflow-hidden"
+      initial={false}
+      animate={isCollapsed ? "collapsed" : "expanded"}
+      variants={shouldReduceMotion ? {} : sidebarVariants}
+      transition={shouldReduceMotion ? undefined : springConfig.smooth}
+    >
       <div className="p-2 border-b">
         <Button
           variant="ghost"
           size="icon"
           className="h-8 w-8"
-          onClick={() => setIsCollapsed(true)}
+          onClick={() => setIsCollapsed(!isCollapsed)}
         >
-          <ChevronLeft className="h-4 w-4" />
+          <motion.div
+            animate={{ rotate: isCollapsed ? 0 : 180 }}
+            transition={springConfig.smooth}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </motion.div>
         </Button>
       </div>
 
-      <div className="p-3">
-        <div className="flex items-center gap-2 mb-2">
-          <Database className="h-4 w-4 text-gray-600" />
-          <span className="text-sm font-medium text-gray-700">Imported Data</span>
-        </div>
-
-        <div className="space-y-1">
-          {sidebarItems.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-100 rounded cursor-pointer group"
+      <AnimatePresence mode="wait">
+        {!isCollapsed && (
+          <motion.div
+            className="p-3"
+            initial={shouldReduceMotion ? {} : { opacity: 0 }}
+            animate={shouldReduceMotion ? {} : { opacity: 1 }}
+            exit={shouldReduceMotion ? {} : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <motion.div
+              className="flex items-center gap-2 mb-2"
+              initial={shouldReduceMotion ? {} : { opacity: 0, x: -10 }}
+              animate={shouldReduceMotion ? {} : { opacity: 1, x: 0 }}
+              transition={{ delay: 0.1 }}
             >
-              {item.type === "user" ? (
-                <User className="h-3.5 w-3.5 text-blue-primary flex-shrink-0" />
-              ) : (
-                <Building className="h-3.5 w-3.5 text-gray-600 flex-shrink-0" />
-              )}
-              <span className="text-sm text-gray-700 flex-1 truncate">{item.name}</span>
-              <ChevronRight className="h-3.5 w-3.5 text-gray-400 opacity-0 group-hover:opacity-100" />
+              <Database className="h-4 w-4 text-gray-600" />
+              <span className="text-sm font-medium text-gray-700">Imported Data</span>
+            </motion.div>
+
+            <div className="space-y-1">
+              {sidebarItems.map((item, index) => (
+                <motion.div
+                  key={item.id}
+                  custom={shouldReduceMotion ? 0 : index}
+                  initial="hidden"
+                  animate="visible"
+                  variants={shouldReduceMotion ? {} : sidebarContentVariants}
+                  className="flex items-center gap-2 px-2 py-1.5 hover:bg-gray-100 rounded cursor-pointer group transition-colors"
+                  whileHover={shouldReduceMotion ? {} : { x: 2 }}
+                >
+                  <motion.div
+                    whileHover={shouldReduceMotion ? {} : { scale: 1.1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                  >
+                    {item.type === "user" ? (
+                      <User className="h-3.5 w-3.5 text-blue-primary flex-shrink-0" />
+                    ) : (
+                      <Building className="h-3.5 w-3.5 text-gray-600 flex-shrink-0" />
+                    )}
+                  </motion.div>
+                  <span className="text-sm text-gray-700 flex-1 truncate">{item.name}</span>
+                  <motion.div
+                    initial={{ opacity: 0, x: -5 }}
+                    whileHover={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+                  </motion.div>
+                </motion.div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }

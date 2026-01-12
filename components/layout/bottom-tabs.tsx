@@ -2,6 +2,8 @@
 
 import { Plus, MoreHorizontal, ChevronLeft, ChevronRight, X, Play, Repeat, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const tabs = [
   { id: 1, name: "Grid", icon: Plus, active: true },
@@ -13,6 +15,8 @@ const tabs = [
 ];
 
 export function BottomTabs() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="h-10 border-t bg-white px-4 flex items-center justify-between">
       {/* Left Section - Tabs */}
@@ -22,19 +26,26 @@ export function BottomTabs() {
         </Button>
 
         {tabs.map((tab) => (
-          <div
+          <motion.div
             key={tab.id}
             className={`relative flex items-center gap-1.5 px-3 py-1.5 text-sm cursor-pointer hover:bg-gray-50 rounded ${
               tab.active ? "text-blue-primary" : "text-gray-600"
             }`}
+            whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
+            transition={{ duration: 0.15 }}
           >
             {tab.icon && <tab.icon className="h-3.5 w-3.5" />}
             <span className="max-w-[150px] truncate">{tab.name}</span>
             {tab.hasMenu && <MoreHorizontal className="h-3.5 w-3.5" />}
             {tab.active && (
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-primary" />
+              <motion.div
+                layoutId="activeTabIndicator"
+                className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-primary"
+                initial={false}
+                transition={shouldReduceMotion ? undefined : { type: "spring", stiffness: 300, damping: 30 }}
+              />
             )}
-          </div>
+          </motion.div>
         ))}
 
         <Button variant="ghost" size="icon" className="h-7 w-7">
@@ -44,29 +55,44 @@ export function BottomTabs() {
 
       {/* Right Section - Action Buttons */}
       <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 text-red-alert hover:text-red-alert hover:bg-red-50"
+        <motion.div
+          whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
         >
-          <X className="h-3.5 w-3.5 mr-1.5" />
-          Kill Run
-        </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 text-red-alert hover:text-red-alert hover:bg-red-50"
+          >
+            <motion.div
+              animate={shouldReduceMotion ? {} : { scale: [1, 1.1, 1] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+            >
+              <X className="h-3.5 w-3.5 mr-1.5" />
+            </motion.div>
+            Kill Run
+          </Button>
+        </motion.div>
 
-        <Button variant="ghost" size="sm" className="h-7">
-          <Play className="h-3.5 w-3.5 mr-1.5" />
-          Auto Run
-        </Button>
+        <motion.div whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}>
+          <Button variant="ghost" size="sm" className="h-7">
+            <Play className="h-3.5 w-3.5 mr-1.5" />
+            Auto Run
+          </Button>
+        </motion.div>
 
-        <Button variant="ghost" size="sm" className="h-7">
-          <Repeat className="h-3.5 w-3.5 mr-1.5" />
-          Auto Dedupe
-        </Button>
+        <motion.div whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}>
+          <Button variant="ghost" size="sm" className="h-7">
+            <Repeat className="h-3.5 w-3.5 mr-1.5" />
+            Auto Dedupe
+          </Button>
+        </motion.div>
 
-        <Button variant="ghost" size="sm" className="h-7">
-          <HelpCircle className="h-3.5 w-3.5 mr-1.5" />
-          Support
-        </Button>
+        <motion.div whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}>
+          <Button variant="ghost" size="sm" className="h-7">
+            <HelpCircle className="h-3.5 w-3.5 mr-1.5" />
+            Support
+          </Button>
+        </motion.div>
       </div>
     </div>
   );

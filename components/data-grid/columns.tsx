@@ -6,6 +6,7 @@ import { Person } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { CompanyLogo } from "@/components/shared/company-logo";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { motion } from "framer-motion";
 
 export const columns: ColumnDef<Person>[] = [
   {
@@ -16,11 +17,12 @@ export const columns: ColumnDef<Person>[] = [
         onClick={() => row.toggleExpanded()}
         className="h-full w-full flex items-center justify-center hover:bg-gray-100 rounded"
       >
-        <ChevronRight
-          className={`h-3.5 w-3.5 text-gray-400 transition-transform ${
-            row.getIsExpanded() ? "rotate-90" : ""
-          }`}
-        />
+        <motion.div
+          animate={{ rotate: row.getIsExpanded() ? 90 : 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        >
+          <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+        </motion.div>
       </button>
     ),
     size: 40,
